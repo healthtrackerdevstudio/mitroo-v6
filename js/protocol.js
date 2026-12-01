@@ -100,12 +100,12 @@ function cleanupProtoVocab(dryRun){
 
 // ══ PROTOCOL ══
 function getProtoFiltered(){
-  const q=(document.getElementById('proto-search')||{value:''}).value.toLowerCase();
+  const q=normSearch((document.getElementById('proto-search')||{value:''}).value);
   const fSheet=(document.getElementById('proto-f-sheet')||{value:''}).value;
   const selYears=getSelectedYears();
   const fPhase=window._protoPhaseFilter||'';
   let arr=[...protocol];
-  if(q) arr=arr.filter(p=>(p.fak+p.aition+p.aitima+p.proto_eisx+p.proto_exerx+p.mixanikos+p.energeia).toLowerCase().includes(q));
+  if(q) arr=arr.filter(p=>normSearch([p.fak,p.aition,p.aitima,p.proto_eisx,p.proto_exerx,p.mixanikos,p.energeia].join(' ')).includes(q));
   if(fSheet) arr=arr.filter(p=>p.sheet===fSheet);
   if(selYears.length>0) arr=arr.filter(p=>selYears.includes((p.hm_xreosis||'').substring(0,4)));
   if(fPhase){
@@ -312,7 +312,7 @@ function renderProto(){
   }
 }
 function acModalFak(inp,inpId,listId){
-  const q=inp.value.toLowerCase();
+  const q=normSearch(inp.value);
   const list=document.getElementById(listId);
   if(!list)return;
   // Keep qnav in sync as user types — only enable when FAK matches an installation
@@ -320,7 +320,7 @@ function acModalFak(inp,inpId,listId){
   const modalKey=inpId==='cf-fak'?'cert':(inpId==='ef-fak'?'equip':(inpId==='if-fak'?'inst':null));
   if(modalKey) qnavShow(modalKey, exactMatch?exactMatch.fak:null);
   const sorted=[...installations].sort((a,b)=>a.fak.localeCompare(b.fak));
-  const matches=q?sorted.filter(i=>(i.fak+' '+i.name).toLowerCase().includes(q)):sorted;
+  const matches=q?sorted.filter(i=>normSearch(i.fak+' '+i.name).includes(q)):sorted;
   if(!matches.length){list.classList.remove('show');return;}
   list.innerHTML=matches.slice(0,30).map(i=>
     `<div class="ac-item" onclick="selectModalFak('${esc(i.fak)}','${esc(i.name)}','${inpId}','${listId}')">`

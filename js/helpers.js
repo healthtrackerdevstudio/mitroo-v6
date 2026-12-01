@@ -1,6 +1,11 @@
 // ══ HELPERS ══
 function uid(){return 'id_'+Date.now()+'_'+Math.random().toString(36).substr(2,6);}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+// Κανονικοποίηση για αναζήτηση: πεζά, χωρίς τόνους/διαλυτικά, ενιαίο σίγμα.
+// Έτσι το «ΒΑΡΗ» βρίσκει το «Βάρη» και το «ΑΓΙΑ ΠΑΡΑΣΚΕΥΗ» την «Αγία Παρασκευή».
+function normSearch(s){
+  return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
+}
 function fmtDate(d){
   if(!d) return '';
   try{

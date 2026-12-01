@@ -142,9 +142,9 @@ function toggleAnifotiko(type){
   if(row)row.style.display=cb&&cb.checked?'':'none';
 }
 function renderEquip(){
-  const q=(document.getElementById('equip-search')||{value:''}).value.toLowerCase();
+  const q=normSearch((document.getElementById('equip-search')||{value:''}).value);
   let arr=[...equipment];
-  if(q) arr=arr.filter(e=>(e.fak||'').toLowerCase().includes(q));
+  if(q) arr=arr.filter(e=>normSearch(e.fak||'').includes(q));
   arr.sort((a,b)=>(a.fak||'').localeCompare(b.fak||''));
   const tbody=document.getElementById('equip-tbody');
   if(!tbody)return;
@@ -636,14 +636,14 @@ document.addEventListener('click',function(e){
 
 // ══ AUTOCOMPLETE ══
 function acFak(inp){
-  const q=inp.value.toLowerCase();
+  const q=normSearch(inp.value);
   const list=document.getElementById('ac-fak');
   const sorted=[...installations].sort((a,b)=>a.fak.localeCompare(b.fak));
   // Always show all if empty, filter if typing
-  const matches=q?sorted.filter(i=>(i.fak+' '+i.name).toLowerCase().includes(q)):sorted;
+  const matches=q?sorted.filter(i=>normSearch(i.fak+' '+i.name).includes(q)):sorted;
   if(!matches.length){list.innerHTML=`<div class="ac-item muted" style="color:var(--text3);cursor:default">Νέος ΦΑΚ – θα δημιουργηθεί</div>`;list.classList.add('show');return;}
   list.innerHTML=matches.map(i=>`<div class="ac-item" onclick="selectFak('${esc(i.fak)}','${esc(i.name)}','${esc(i.sheet)}')">${esc(i.fak)} – <span style='color:var(--text2)'>${esc(i.name)}</span></div>`).join('')+
-    (q&&!sorted.find(i=>i.fak.toLowerCase()===q)?`<div class="ac-item" style="border-top:1px solid var(--border);color:var(--accent);font-style:italic" onclick="document.getElementById('pf-fak').value=document.getElementById('pf-fak').value;document.getElementById('ac-fak').classList.remove('show')">✚ Νέος ΦΑΚ «${esc(inp.value)}»</div>`:'');
+    (q&&!sorted.find(i=>normSearch(i.fak)===q)?`<div class="ac-item" style="border-top:1px solid var(--border);color:var(--accent);font-style:italic" onclick="document.getElementById('pf-fak').value=document.getElementById('pf-fak').value;document.getElementById('ac-fak').classList.remove('show')">✚ Νέος ΦΑΚ «${esc(inp.value)}»</div>`:'');
   list.classList.add('show');
 }
 function selectFak(fak,name,sheet){
@@ -659,9 +659,9 @@ function acAition(inp){
   acList(inp,'pf-aition','ac-aition',merged);
 }
 function acList(inp,inpId,listId,arr){
-  const q=inp.value.toLowerCase();
+  const q=normSearch(inp.value);
   const list=document.getElementById(listId);
-  const matches=q?arr.filter(v=>v.toLowerCase().includes(q)):arr;
+  const matches=q?arr.filter(v=>normSearch(v).includes(q)):arr;
   if(!matches.length){list.classList.remove('show');return;}
   list.innerHTML=matches.map(v=>`<div class="ac-item" onclick="selectAc('${esc(v)}','${inpId}','${listId}')">${esc(v)}</div>`).join('');
   list.classList.add('show');

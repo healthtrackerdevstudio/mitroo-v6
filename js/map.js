@@ -83,13 +83,13 @@ function renderMap(){
     topos.forEach(function(t){const o=document.createElement('option');o.value=t;o.textContent=t;topoSel.appendChild(o);});
   }
 
-  const fFakMap=(document.getElementById('map-search-fak')||{value:''}).value.toLowerCase();
+  const fFakMap=normSearch((document.getElementById('map-search-fak')||{value:''}).value);
   // Φιλτράρισμα
   let arr=installations.filter(function(i){return i.coords&&i.type!=='ΕΧΕΣ';});
   if(fTop) arr=arr.filter(function(i){return i.topothesia===fTop;});
   if(fTypes.length>0) arr=arr.filter(function(i){return fTypes.includes(i.type);});
   if(fCat) arr=arr.filter(function(i){return i.cat===fCat;});
-  if(fFakMap) arr=arr.filter(function(i){return (i.fak+' '+i.name).toLowerCase().includes(fFakMap);});
+  if(fFakMap) arr=arr.filter(function(i){return normSearch(i.fak+' '+i.name).includes(fFakMap);});
   let validCount=0;
   const bounds=[];
 

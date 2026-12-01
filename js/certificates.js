@@ -1,12 +1,12 @@
 // ══ CERTIFICATES ══
 function renderCerts(){
-  const q=(document.getElementById('cert-search')||{value:''}).value.toLowerCase();
+  const q=normSearch((document.getElementById('cert-search')||{value:''}).value);
   const fType=(document.getElementById('cert-f-type')||{value:''}).value;
   const fStatus=(document.getElementById('cert-f-status')||{value:''}).value;
   const today=new Date();today.setHours(0,0,0,0);
   const in30=new Date(today);in30.setDate(in30.getDate()+30);
   let arr=[...certificates];
-  if(q) arr=arr.filter(function(c){return (c.fak+c.type+(c.foreis||'')).toLowerCase().includes(q);});
+  if(q) arr=arr.filter(function(c){return normSearch([c.fak,c.type,c.foreis].join(' ')).includes(q);});
   if(fType) arr=arr.filter(function(c){return c.type===fType;});
   const byFak={};
   arr.forEach(function(c){

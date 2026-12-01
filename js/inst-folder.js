@@ -133,6 +133,9 @@ function folderLoadStoixeia(){
         <button type="button" class="btn btn-secondary btn-sm" onclick="folderOpenDiavgeia()" title="Άνοιγμα της απόφασης στη Διαύγεια" style="flex:none">🔗</button>
       </div></div>
 
+    <div class="form-group"><label>Εταιρικός Κωδικός Πρατηρίου</label>
+      <input class="form-control" id="ff-etair-kodikos" value="${v('etair_kodikos')}" title="Κωδικός του πρατηρίου στην εταιρεία διανομής"></div>
+
     <div class="form-group" id="ff-other-wrap" style="display:none">
       <label>Άλλος Τύπος</label>
       <input class="form-control" id="ff-other-type" value="${!INST_TYPES.includes(i.type)?v('type'):''}"></div>
@@ -272,7 +275,7 @@ function folderSaveStoixeia(){
   const type = typeRaw==='__other__' ? g('ff-other-type') : typeRaw;
   installations[idx] = {
     ...installations[idx],
-    sheet:g('ff-sheet'), type, adeia:g('ff-adeia-num'), adeia_num:'', ada:g('ff-ada').toUpperCase(),
+    sheet:g('ff-sheet'), type, adeia:g('ff-adeia-num'), adeia_num:'', ada:g('ff-ada').toUpperCase(), etair_kodikos:g('ff-etair-kodikos'),
     name, afm:g('ff-afm'), topothesia:g('ff-topothesia'), address,
     tel:g('ff-tel'), email:g('ff-email'), ypeuthinos:g('ff-ypeuthinos'),
     vytio:g('ff-vytio'), autopsia:g('ff-autopsia'), adeia_lixis:g('ff-adeia-lixis'),

@@ -1,13 +1,13 @@
 // ══ INSTALLATIONS ══
 function getInstFiltered(){
-  const q=(document.getElementById('inst-search')||{value:''}).value.toLowerCase();
+  const q=normSearch((document.getElementById('inst-search')||{value:''}).value);
   const fSheet=(document.getElementById('inst-f-sheet')||{value:''}).value;
   const fCat=(document.getElementById('inst-f-cat')||{value:''}).value;
   // Multi-select για τύπο
   const typeEl=document.getElementById('inst-f-type');
   const fTypes=typeEl?Array.from(typeEl.selectedOptions).map(o=>o.value).filter(v=>v!==''):[];
   let arr=[...installations];
-  if(q) arr=arr.filter(i=>(i.fak+i.name+i.topothesia+i.address+i.afm+i.tel).toLowerCase().includes(q));
+  if(q) arr=arr.filter(i=>normSearch([i.fak,i.name,i.topothesia,i.address,i.afm,i.tel,i.etair_kodikos].join(' ')).includes(q));
   if(fSheet==='inst') arr=arr.filter(i=>i.type!=='ΕΧΕΣ');
   else if(fSheet==='exes') arr=arr.filter(i=>i.type==='ΕΧΕΣ');
   if(fTypes.length>0) arr=arr.filter(i=>fTypes.includes(i.type));

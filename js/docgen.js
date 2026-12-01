@@ -148,10 +148,10 @@ function dgInit(){
 
 // ── Autocomplete ΦΑΚ ──
 function acDocgenFak(inp){
-  const q=inp.value.trim().toLowerCase();
+  const q=normSearch(inp.value.trim());
   const list=document.getElementById('ac-dg-fak');
   if(!q){list.style.display='none';return;}
-  const hits=installations.filter(i=>i.type!=='ΕΧΕΣ'&&(i.fak+i.name).toLowerCase().includes(q)).slice(0,8);
+  const hits=installations.filter(i=>i.type!=='ΕΧΕΣ'&&normSearch(i.fak+' '+i.name).includes(q)).slice(0,8);
   if(!hits.length){list.style.display='none';return;}
   list.innerHTML=hits.map(i=>`<div class="ac-item" onclick="dgSetFak('${esc(i.fak)}')">${esc(i.fak)} — ${esc(i.name)}</div>`).join('');
   list.style.display='block';
@@ -282,10 +282,10 @@ function dgRenderKoinCats(){
 function dgSetKoinCat(cat){dgKoinActiveCat=cat;dgRenderKoinCats();dgRenderKoinList();}
 
 function dgRenderKoinList(){
-  const q=(document.getElementById('dg-koin-search')||{value:''}).value.toLowerCase();
+  const q=normSearch((document.getElementById('dg-koin-search')||{value:''}).value);
   let arr=dgKoinData.filter(k=>k.name);
   if(dgKoinActiveCat) arr=arr.filter(k=>k.cat===dgKoinActiveCat);
-  if(q) arr=arr.filter(k=>(k.name+k.addr+k.cat+k.region).toLowerCase().includes(q));
+  if(q) arr=arr.filter(k=>normSearch([k.name,k.addr,k.cat,k.region].join(' ')).includes(q));
   const selIds=new Set(dgKoinSelected.map(k=>k.id));
   const cont=document.getElementById('dg-koin-list');
   if(!cont) return;
@@ -489,9 +489,9 @@ function dgParaMgrSetSection(section){
 function dgRenderParaMgrList(){
   const cont=document.getElementById('dg-para-mgr-list');
   if(!cont) return;
-  const q=(document.getElementById('dg-para-mgr-search')||{value:''}).value.toLowerCase();
+  const q=normSearch((document.getElementById('dg-para-mgr-search')||{value:''}).value);
   let items=dgParaList(dgParaMgrActiveSection);
-  if(q) items=items.filter(p=>(p.num+' '+p.title+' '+p.text).toLowerCase().includes(q));
+  if(q) items=items.filter(p=>normSearch(p.num+' '+p.title+' '+p.text).includes(q));
   if(!items.length){
     cont.innerHTML='<div style="padding:20px;color:var(--text3);text-align:center">Καμία παράγραφος σε αυτή την κατηγορία</div>';
     return;
@@ -578,10 +578,10 @@ function dgPopulateMgrCat(){
 
 function dgRenderKoinMgr(){
   const fCat=(document.getElementById('koin-mgr-cat')||{value:''}).value;
-  const q=(document.getElementById('koin-mgr-search')||{value:''}).value.toLowerCase();
+  const q=normSearch((document.getElementById('koin-mgr-search')||{value:''}).value);
   let arr=dgKoinData.filter(k=>k.name);
   if(fCat) arr=arr.filter(k=>k.cat===fCat);
-  if(q) arr=arr.filter(k=>(k.name+k.addr+k.cat).toLowerCase().includes(q));
+  if(q) arr=arr.filter(k=>normSearch([k.name,k.addr,k.cat].join(' ')).includes(q));
   const cont=document.getElementById('dg-koin-mgr-rows');
   if(!cont) return;
   cont.innerHTML=arr.map(k=>`

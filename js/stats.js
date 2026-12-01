@@ -274,13 +274,13 @@ function renderStats(){
   const allMhxChecked=document.getElementById('mhx-all')&&document.getElementById('mhx-all').checked;
   const selMhx=allMhxChecked?[]:[...document.querySelectorAll('#dash-mhx-checks input:not(#mhx-all):checked')].map(function(i){return i.value;});
   const fSheet=(document.getElementById('dash-f-sheet')||{value:''}).value;
-  const fFak=(document.getElementById('dash-f-fak')||{value:''}).value.toLowerCase();
+  const fFak=normSearch((document.getElementById('dash-f-fak')||{value:''}).value);
   let arr=[...protocol];
   if(selYears.length) arr=arr.filter(function(p){return selYears.includes((p.hm_xreosis||'').substring(0,4));});
   if(fSheet) arr=arr.filter(function(p){return p.sheet===fSheet;});
   if(selEnerg.length) arr=arr.filter(function(p){return selEnerg.includes(p.energeia||'');});
   if(selMhx.length) arr=arr.filter(function(p){return selMhx.includes(p.mixanikos||'');});
-  if(fFak) arr=arr.filter(function(p){return (p.fak||'').toLowerCase().includes(fFak);});
+  if(fFak) arr=arr.filter(function(p){return normSearch(p.fak||'').includes(fFak);});
   // Stats
   document.getElementById('dash-r-total').textContent=arr.length;
   document.getElementById('dash-r-done').textContent=arr.filter(function(p){return p.teliko;}).length;
